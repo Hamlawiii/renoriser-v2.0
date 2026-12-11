@@ -15,9 +15,20 @@
   var MANIFEST_URL = 'images/manifest.json';
   var LOC_LABELS = { H: 'Hamilton', T: 'Hamilton', B: 'Burlington' };
 
+  var adsOff = false;
+  try { adsOff = localStorage.getItem('rn_ads') === 'off'; } catch (e) {}
+
   function track(name, params) {
-    if (typeof gtag === 'function') gtag('event', name, params || {});
+    if (!adsOff && typeof gtag === 'function') gtag('event', name, params || {});
   }
+
+  /* ---- Google Ads "Contact" conversion: sent form, or phone / email link click ---- */
+  function contactConversion() {
+    track('conversion', { send_to: 'AW-17649734991/TpszCIqUoq4bEM-qhuBB' });
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a[href^="tel:"], a[href^="mailto:"]')) contactConversion();
+  });
 
   /* ---- Footer year ---- */
   $$('#year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -35,6 +46,7 @@
     function close() { if (bar) { bar.remove(); bar = null; } }
     function choose(v) {
       setPref(v);
+      adsOff = v === 'off';
       if (v === 'off' && typeof gtag === 'function') {
         // Stop the tag already running on this page; later pages won't load it at all.
         gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
@@ -303,6 +315,7 @@
             if (status) { status.textContent = "✓ Request sent! We'll be in touch within 24 hours."; status.className = 'form-status success'; }
             form.reset();
             track('quote_submitted', { project: payload.project_type || 'unspecified' });
+            contactConversion();
           } else {
             throw new Error(json.message || 'Submission failed');
           }

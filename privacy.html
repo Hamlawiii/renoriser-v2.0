@@ -11,6 +11,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="icon" type="image/jpeg" href="images/ri-mark.jpeg" />
+  <!-- Google Ads tag: loads unless the visitor turned off ad measurement (banner / footer "Ad preferences").
+       Keep the same in every page's <head>. For opt-in (e.g. Quebec), load only when the stored value is 'on'. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);} // eslint-disable-line
+    (function () {
+      var pref = null;
+      try { pref = localStorage.getItem('rn_ads'); } catch (e) {}
+      if (pref === 'off') return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17649734991';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', 'AW-17649734991');
+    })();
+  </script>
   <style>
     .legal{max-width:760px;}
     .legal h2{font-size:1.3rem; margin:2rem 0 .6rem;}
@@ -42,7 +59,7 @@
       <div class="container">
         <span class="eyebrow">Legal</span>
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 19, 2026</p>
+        <p class="updated">Last updated: December 11, 2026</p>
       </div>
     </section>
 
@@ -55,7 +72,7 @@
 
         <h2>What we collect</h2>
         <p><strong>Information you give us.</strong> When you submit our quote form, or email or call us, we collect what you provide: typically your name, email address, phone number, project type, and any project details you choose to share. You don't need an account to use this site.</p>
-        <p><strong>Advertising cookies.</strong> This site uses a Google Ads tag. It sets cookies and uses identifiers to measure how well our ads work, for example whether a visit from one of our ads led to a quote request. When you submit the quote form, we tell Google that a request was sent and which project type was chosen; we do not send your name, email or phone number to Google. Google may also use this information to show you Renoriser ads on other sites and apps. This data is linked to your browser or device, so we don't describe it as anonymous. We don't use Google Analytics.</p>
+        <p><strong>Advertising cookies.</strong> This site uses a Google Ads tag. It sets cookies and uses identifiers to measure how well our ads work, for example whether a visit from one of our ads led to a quote request. When you submit the quote form, we tell Google that a request was sent and which project type was chosen. If you click our phone number or email link, we tell Google it was clicked. We do not send your name, email or phone number to Google. Google may also use this information to show you Renoriser ads on other sites and apps. This data is linked to your browser or device, so we don't describe it as anonymous. We don't use Google Analytics.</p>
         <p><strong>Server logs.</strong> Like any website, our hosting provider automatically records technical information such as your IP address, browser type and the pages requested, to deliver and secure the site.</p>
 
         <h2>How we use it</h2>
